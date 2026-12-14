@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+langchain-core
+langchain-ollama
+langgraph
+langchain-chroma
+langchain-text-splitters
+langgraph-checkpoint-sqlite
+
+# Cloud-OpsBench and advanced retrieval
+langchain-deepseek
+langchain-mcp-adapters
+rank-bm25
+jieba
+sentence-transformers
+pydantic

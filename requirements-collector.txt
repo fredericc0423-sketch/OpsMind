@@ -1,0 +1,4 @@
+# Optional: rebuilding the third-party knowledge corpus.
+requests
+trafilatura
+beautifulsoup4

@@ -1,0 +1,58 @@
+# Python and development environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Credentials (never commit API keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime state, model downloads and generated results
+runtime/
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.safetensors
+*.pt
+*.pth
+models/
+chroma_db*/
+backups/
+results/
+outputs/
+CloudOpsRuns/
+CloudOpsHF/
+Cloud-OpsBench/
+summary-*.json
+manifest-*.json
+benchmarks/reports/
+
+# Third-party corpus: local only until redistribution terms are verified.
+data/official_docs/
+data/runbooks.md
+data/runbooks_full.md
+data/runbooks_preview.md
+data/runbooks_summary_*.md
+data/runbooks_v1.md
+data/collection_failures.json
+
+# Local cleanup / recovery materials
+OpsMind_local_backup*/
+OpsMind_GitHub*/
+cleanup_opsmind.py

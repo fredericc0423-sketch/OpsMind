@@ -1,4 +1,5 @@
 import re
+import os
 import jieba
 
 from functools import lru_cache
@@ -52,6 +53,19 @@ def build_bm25_index(version):
     return bm25, documents, tokenized_corpus
 
 
+@lru_cache(maxsize=1)
+def build_page_index(version):
+    from opsmind_eval.retrieval import PageSearch
+    chunks = []
+    for doc in load_runbook_chunks():
+        section = doc.metadata.get("section", "")
+        title, sep, url = section.rpartition(" | ")
+        if not sep or not url.startswith("http"):
+            raise ValueError("页级重排需要含来源 URL 的完整 runbooks.md")
+        chunks.append((url.strip(), title, doc.page_content))
+    return PageSearch(chunks)
+
+
 def search_bm25(
     query: str,
     k: int = 2
@@ -71,6 +85,15 @@ def search_bm25(
         stat.st_mtime_ns,
         stat.st_size
     )
+
+    # 显式开关。限英文、候选数不超过 5，其余走原 BM25。
+    if os.getenv("OPSMIND_PAGE_BM25") == "1" and query.isascii() and k <= 5:
+        hits = build_page_index(version).search(query, "guarded", with_text=True)
+        return [
+            Document(page_content=body, metadata={
+                "source": "runbooks.md", "section": f"{title} | {url}"
+            }) for url, title, body in hits[:k]
+        ]
 
     bm25, documents, corpus = build_bm25_index(
         version

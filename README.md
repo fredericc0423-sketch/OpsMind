@@ -2,6 +2,21 @@
 
 A research prototype for budget-constrained root cause analysis on Cloud-OpsBench, with a separate FastAPI demonstration of incident investigation and simulated approval-based remediation.
 
+## Offline evaluation
+
+Run these commands from the repository root with Python 3.10+ to replay the published predictions and retrieval rankings. No API key, model server or live cluster is required.
+
+```bash
+python opsmind_topk.py
+python -m opsmind_eval
+python -m unittest opsmind_eval.test_offline -v
+```
+
+- **Diagnosis** · The first command uses cached per-candidate verdicts. In the dense retrieval group, the YAML port rule corrected 5 of 550 historical predictions, moving Top-1 from 392 to 397 hits. Use this CSV for exact Top-K results.
+- **Retrieval** · The second command also demonstrates how to estimate diagnosis bounds from Top-1 scores alone. On 16 exploratory retrieval questions, reordering only the first five BM25 pages raised MRR@5 from 0.752 to 0.846 and preserved Recall@5 at 1.0.
+
+See [evaluation methods and limitations](docs/OFFLINE_EVAL.md) for the input data, optional feature flags and output paths.
+
 ## Architecture
 
 ```text

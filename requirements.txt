@@ -14,3 +14,4 @@ rank-bm25
 jieba
 sentence-transformers
 pydantic
+PyYAML>=6

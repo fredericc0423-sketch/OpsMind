@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpsMind · 离线评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152b40;background:#f1f5f8;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header div{max-width:1230px;margin:auto;padding:18px}header{background:#102d43;color:white;border-bottom:5px solid #2ac2a5}header div{padding-block:26px}header b{letter-spacing:3px;color:#82ebd4;font-size:13px}h1{margin:.2em 0;font-size:28px}header p{color:#d3e1ec}section{background:white;padding:22px;border:1px solid #dce5ed;border-radius:14px;margin-bottom:18px}
+h2{margin:0 0 8px;font-size:21px}p{margin:6px 0 14px;color:#476075}.overflow{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid #e3ecf2;font-size:14px}th{background:#edf4f8;font-size:13px}
+#ranking tbody tr:nth-child(3){background:#e9f9f6}a{color:inherit}@media(max-width:550px){section,main{padding:12px}h1{font-size:23px}}
+</style>
+<header><div><b>OPSMIND　 /　 EVAL</b><h1>根因排序与检索评测</h1><p><a href="#ranking">Top-K 候选重排</a>　 ·　 <a href="#retrieval">RAG 独立评测</a></p></div></header>
+<main><section id="ranking"><h2>01　根因候选排在了哪里？</h2><p>@@NOTE@@。原始成绩保留不变。上下界分别把无法判断的候选按未命中、可能命中处理。端口规则依据本次工具返回的 YAML 重新排序，仅供探索。</p>
+@@RANK@@
+<p>A 基础调查　B 向量　C 混合　D 重排　E 原始遥测　F 统计摘要。MRR@3 以首个命中的倒数排名取平均，表中用百分数显示。E/F 使用同一子集，不能与全量直接比较。</p></section>
+<section id="retrieval"><h2>02　前几条手册能帮上忙吗？</h2><p>@@SOURCE@@。参考答案是自建英文题的目标页面，表中只显示 test 部分。调整策略时看过这组数据，结论仅供开发验证。</p>@@RAG@@
+<p>body 用正文 BM25，body_title 全局加入标题权重并过滤署名块，guarded 只重排正文前五页。MRR 衡量首个相关页面的位置。可在 retrieval_queries.csv 逐题核对目标与实际 URL。</p></section>
+</main></html>

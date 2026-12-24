@@ -89,6 +89,7 @@ def experiment_config():
         (project_root / "app").rglob("*.py")
     )
 
+    files += sorted((project_root / "opsmind_eval").glob("*.py"))
     files += [
         Path(__file__),
         Path(__file__).with_name(
@@ -143,7 +144,9 @@ def experiment_config():
         ),
 
         "max_tool_calls": MAX_TOOL_CALLS,
-        "experiment_revision": "final_v2",
+        "experiment_revision": "offline_eval_v1",
+        "port_rank": os.getenv("OPSMIND_PORT_RANK") == "1",
+        "page_bm25": os.getenv("OPSMIND_PAGE_BM25") == "1",
         "embedding_model": "qwen3-embedding:0.6b",
         "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
 
@@ -557,7 +560,7 @@ async def evaluate_case(case_path, result):
     result["agent_audit_path"] = str(
         audit_path
     )
-    result["experiment_revision"] = "final_v2"
+    result["experiment_revision"] = "offline_eval_v1"
 
     process = None
 

@@ -1,0 +1,266 @@
+[
+  {
+    "id": "Q01",
+    "split": "dev",
+    "query": "Why does a container get CPU throttled even though the host has spare cores? Check requests and limits.",
+    "relevant": [
+      "https://kubernetes.io/docs/tasks/configure-pod-container/assign-cpu-resource/",
+      "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+    ]
+  },
+  {
+    "id": "Q02",
+    "split": "dev",
+    "query": "A failing liveness check keeps restarting my pod. How should I set the timeout and startup grace period?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+      "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+    ]
+  },
+  {
+    "id": "Q03",
+    "split": "dev",
+    "query": "From a busybox pod nslookup cannot resolve the cluster DNS name of another service.",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+      "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/"
+    ]
+  },
+  {
+    "id": "Q04",
+    "split": "dev",
+    "query": "PostgreSQL rejects new connections with too many clients. Where are max_connections and reserved slots configured?",
+    "relevant": [
+      "https://www.postgresql.org/docs/18/runtime-config-connection.html"
+    ]
+  },
+  {
+    "id": "Q05",
+    "split": "dev",
+    "query": "Node memory pressure is evicting pods. How are eviction thresholds enforced by kubelet?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/"
+    ]
+  },
+  {
+    "id": "Q06",
+    "split": "dev",
+    "query": "Traffic between two namespaces is denied. Which network policies control ingress and egress?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+    ]
+  },
+  {
+    "id": "Q07",
+    "split": "dev",
+    "query": "A container is in ImagePullBackOff. How do I check image names and private registry credentials?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/containers/images/"
+    ]
+  },
+  {
+    "id": "Q08",
+    "split": "dev",
+    "query": "My PVC stays Pending when requesting dynamically provisioned storage. How do storage classes and volumes bind?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+      "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+    ]
+  },
+  {
+    "id": "Q09",
+    "split": "dev",
+    "query": "Which PostgreSQL locks can block concurrent transactions and how can I inspect who is waiting?",
+    "relevant": [
+      "https://www.postgresql.org/docs/18/monitoring-locks.html",
+      "https://www.postgresql.org/docs/18/explicit-locking.html"
+    ]
+  },
+  {
+    "id": "Q10",
+    "split": "dev",
+    "query": "A service has no endpoints. How can I compare the service selector with pod labels?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"
+    ]
+  },
+  {
+    "id": "Q11",
+    "split": "dev",
+    "query": "Istio proxy is absent in a new pod. How do I check automatic sidecar injection?",
+    "relevant": [
+      "https://istio.io/latest/docs/ops/common-problems/injection/"
+    ]
+  },
+  {
+    "id": "Q12",
+    "split": "dev",
+    "query": "How do I change the request timeout for calls to the reviews service in a service mesh?",
+    "relevant": [
+      "https://istio.io/latest/docs/tasks/traffic-management/request-timeouts/"
+    ]
+  },
+  {
+    "id": "Q13",
+    "split": "dev",
+    "query": "Prometheus sees a high error ratio. How do I fire an alert only after five minutes?",
+    "relevant": [
+      "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+      "https://prometheus.io/docs/practices/alerting/"
+    ]
+  },
+  {
+    "id": "Q14",
+    "split": "dev",
+    "query": "What is the difference between a histogram and a summary for latency percentiles?",
+    "relevant": [
+      "https://prometheus.io/docs/practices/histograms/"
+    ]
+  },
+  {
+    "id": "Q15",
+    "split": "dev",
+    "query": "How do I interpret the cost and row counts in a PostgreSQL query plan using EXPLAIN ANALYZE?",
+    "relevant": [
+      "https://www.postgresql.org/docs/18/using-explain.html",
+      "https://www.postgresql.org/docs/18/sql-explain.html"
+    ]
+  },
+  {
+    "id": "Q16",
+    "split": "dev",
+    "query": "PostgreSQL dead tuples are accumulating after deletes. How should I configure autovacuum?",
+    "relevant": [
+      "https://www.postgresql.org/docs/18/routine-vacuuming.html"
+    ]
+  },
+  {
+    "id": "Q17",
+    "split": "test",
+    "query": "Why does the scheduler report an untolerated taint and when is NoSchedule applied?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+    ]
+  },
+  {
+    "id": "Q18",
+    "split": "test",
+    "query": "How do I restrict a workload to machines with specific node labels using required affinity?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+    ]
+  },
+  {
+    "id": "Q19",
+    "split": "test",
+    "query": "How can I supply nonconfidential application settings as a mounted configuration file in a pod?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/configuration/configmap/"
+    ]
+  },
+  {
+    "id": "Q20",
+    "split": "test",
+    "query": "How should I mount a database password as a secret instead of copying it into the container image?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/configuration/secret/"
+    ]
+  },
+  {
+    "id": "Q21",
+    "split": "test",
+    "query": "A new release is stuck. How can I check a deployment rollout and roll back to the previous revision?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    ]
+  },
+  {
+    "id": "Q22",
+    "split": "test",
+    "query": "How is the desired replica count calculated for horizontal scaling when average CPU utilization rises?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+    ]
+  },
+  {
+    "id": "Q23",
+    "split": "test",
+    "query": "Which endpoint conditions mark a terminating backend that should stop receiving service traffic?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/"
+    ]
+  },
+  {
+    "id": "Q24",
+    "split": "test",
+    "query": "Where does Kubernetes store stdout and stderr from a container and how are the files rotated?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+    ]
+  },
+  {
+    "id": "Q25",
+    "split": "test",
+    "query": "Which container hook runs before SIGTERM and how does it affect graceful shutdown?",
+    "relevant": [
+      "https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/"
+    ]
+  },
+  {
+    "id": "Q26",
+    "split": "test",
+    "query": "In Istio how can I eject a failing upstream host and limit concurrent connections with a circuit breaker?",
+    "relevant": [
+      "https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/"
+    ]
+  },
+  {
+    "id": "Q27",
+    "split": "test",
+    "query": "How can I route requests to different versions of a service according to HTTP headers with Istio?",
+    "relevant": [
+      "https://istio.io/latest/docs/tasks/traffic-management/request-routing/"
+    ]
+  },
+  {
+    "id": "Q28",
+    "split": "test",
+    "query": "Which istioctl command detects configuration errors in my cluster before applying manifests?",
+    "relevant": [
+      "https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/"
+    ]
+  },
+  {
+    "id": "Q29",
+    "split": "test",
+    "query": "How can I precompute a frequently used PromQL expression and store it as a new series?",
+    "relevant": [
+      "https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/"
+    ]
+  },
+  {
+    "id": "Q30",
+    "split": "test",
+    "query": "When should a Prometheus metric be a counter versus a gauge for concurrent sessions?",
+    "relevant": [
+      "https://prometheus.io/docs/concepts/metric_types/"
+    ]
+  },
+  {
+    "id": "Q31",
+    "split": "test",
+    "query": "Can a transaction see rows committed by another session under PostgreSQL read committed versus repeatable read?",
+    "relevant": [
+      "https://www.postgresql.org/docs/18/transaction-iso.html"
+    ]
+  },
+  {
+    "id": "Q32",
+    "split": "test",
+    "query": "Which kinds of PostgreSQL indexes speed up equality and range lookups?",
+    "relevant": [
+      "https://www.postgresql.org/docs/18/indexes.html"
+    ]
+  }
+]

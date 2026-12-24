@@ -1306,6 +1306,12 @@ Return the required structured diagnosis.
 
                 continue
 
+            # 已通过原有业务校验。只重排本轮候选，不产生新的诊断。
+            if os.getenv("OPSMIND_PORT_RANK") == "1":
+                from opsmind_eval.integration import reorder
+                parsed, old_rank = reorder(parsed, state["messages"])
+                append_audit(audit_path, "port_rank", selected_rank=old_rank)
+
             answer = parsed.model_dump_json()
 
             append_audit(
@@ -1490,6 +1496,8 @@ Return the required structured diagnosis.
         "mode": mode,
 
         "agent_variant": variant,
+        "port_rank": os.getenv("OPSMIND_PORT_RANK") == "1",
+        "page_bm25": os.getenv("OPSMIND_PAGE_BM25") == "1",
 
         "duplicate_tool_requests_rejected":
             duplicate_rejections,
